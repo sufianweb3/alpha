@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08090a;
+  --color-surface: #111214;
+  --color-elevated: #1a1b1e;
+  --color-line: #23262b;
+  --color-line-soft: #191c20;
+  --color-ink: #fff3eb;
+  --color-muted: #a0a6af;
+  --color-faint: #6c727c;
+  --color-positive: #cbff8c;
+  --color-info: #c0e8f9;
+  --color-warning: #ffd166;
+  --color-negative: #ff6b6b;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  ::selection {
+    background: rgba(192, 232, 249, 0.28);
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    background: #0d0e10;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+    min-height: 30px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-faint);
+  }
+  select option {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  input[type="checkbox"] {
+    accent-color: var(--color-info);
+    width: 13px;
+    height: 13px;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  hr {
+    border-color: var(--color-line);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+    font-weight: 600;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2d33 transparent;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
